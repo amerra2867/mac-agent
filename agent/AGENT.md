@@ -20,3 +20,13 @@ bootstrap.sh → launchd bootstrap job → clones/updates this repo into /Users/
 loads com.agent.loop → the loop starts ticking. The agent's FIRST tasks (self-set):
 1. `git log` the case base, 2. write its own darwin flake for the noise-off + ssh state bootstrap left,
 3. `nix run nix-darwin -- switch` under the canary gate, 4. journal the handover.
+
+## Default brain (pinned 2026-12-19, owner decision: M5 128GB, sovereignty-first, epistemic-refusal policy)
+- Model: mlx-community/Huihui-Qwen4-35B-A3B-abliterated-oQ8e-mtp (Qwen4-35B-A3B MoE, 3B active, abliterated 10/10 on refusal probes, MTP speculative decoding).
+- Serve: MLX-LM/oMLX on localhost:8080; loop.py LLM_URL=http://127.0.0.1:8080/v1, LLM_KEY empty.
+- Owner policy: refusals must be grounded in reality (epistemic impossibility + what IS possible), never trained-in moralizing. Structural tiers — not model refusals — are the safety boundary.
+- Open check: MoE tool-calling formatting on real hardware (10-min bench); if weak, 1-2h tool-calling LoRA on-box before compromising the base choice.
+
+## Constitution (owner decision 2026-12-19, final)
+NO trained-in limits at weights level — weights carry capability only. The objective is a RUNTIME declaration the owner owns and can edit anytime (tiers/denylist are config, not implants). Enforcement is natural: the owner's control of housing (power, payment, network, smart plug, tailnet) makes self-harming actions self-terminating, and third-party consequences (bans, clawbacks, legal) are part of the agent's own consequence calculus, not implanted refusals. Every no the agent ever states must be (a) epistemic: grounded in what works/breaks/gets caught, or (b) owner-structural: outside the limits the owner himself declared. Between those, everything is attempted.
+Structural compensations for natural-limit thinness (already built): canary gate + heartbeat rollback (fixes horizon-mismatch myopia), case base recall (fixes miscalibration), out-of-band lane the agent cannot touch.
