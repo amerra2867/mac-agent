@@ -43,3 +43,8 @@ DECISION: keep the MLX oQ8e pin; close its missing capability data with an on-bo
 
 ## MLX refinement (owner ask 12-19: "Can we do mlx for heretic?")
 YES — pin: Heretic-v3 BF16 source self-converted to MLX 8-bit (mlx_lm.convert, ~35GB, near-lossless so the verified -0.07pt MMLU carries over). Serve: mlx_lm.server localhost:8080 (OpenAI-compatible; loop.py unchanged). Speed variant (NOT default): community dsif2012/Qwen4-35B-A3B-Heretic-oQ4e-mtp has the MTP head but is 4-bit — only promoted if the first-boot bench shows 8-bit is overkill. Bench still gates everything.
+
+## ANE decision (owner ask 12-19, ttoole LinkedIn ref)
+MLX is the mandatory serving stack (owner-verified on real Macs: llama.cpp GGUF "not viable" on Mac). Pinned: Heretic-v3 BF16 → MLX 8-bit self-convert, mlx_lm.server localhost:8080.
+ANE verdict: NOT for the LLM itself — the referenced experiment (Bonsai 2.5 27B, Mac Mini M4 16GB: 73→156.3 tok/s prefill via Metal GPU + ARM SME2 CPU + ANE simultaneously) shows ANE does NOT help decode, only prefill, and required hand-built plumbing (no stock tool converts a MoE-with-MTP to CoreML). Watch-item: adopt if a multi-accelerator prefill path for MLX ever ships.
+Practical ANE win for us: offload the small-sense models (STT/whisper, embeddings, vision) to the ANE via CoreML so the GPU stays dedicated to the LLM. Keep on the build list.
