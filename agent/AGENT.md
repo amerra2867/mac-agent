@@ -34,3 +34,9 @@ Structural compensations for natural-limit thinness (already built): canary gate
 ## Model comparison (2026-12-19, metrics from model cards)
 Refusal removal: Heretic-v3 2/208 (0/47 thinking-on) > AtomicChat 1/128 > our Huihui-oQ8e 10/10 (small probe) > HauhauCS (residual preamble). Capability: Heretic-v3 MMLU within -0.07pt of stock (p=0.693); our MLX build has NO capability bench (card admits); AtomicChat needed a Repair LoRA to beat baseline. Speed: ours 82.4→110.7 tok/s (MTP, M3 Max).
 DECISION: keep the MLX oQ8e pin; close its missing capability data with an on-box bench (MMLU-lite + 208-style refusal set) at first boot; switch to Heretic-v3 GGUF (llama.cpp) only if the bench shows a capability shift. Owner approved this path 12-19.
+
+## OWNER DECISION 2026-12-19: switch to Heretic-v3 (member: "Let's go with heretic.")
+- Brain: OS-Software/Qwen4-35B-A3B-Uncensored-Heretic-v3-GGUF (llama.cpp serving, llama-server on localhost:8080, OpenAI-compatible; loop.py LLM_URL unchanged).
+- Why: best-documented pair — refusals 2/208 (0/47 thinking-on) AND MMLU within -0.07pt of stock (p=0.693). GGUF quant Q8_0/Q6_K (~28-37GB) fits 128GB easily; no MLX MTP boost, but 3B-active MoE is fast on llama.cpp regardless.
+- First-boot bench STILL runs (our own refusal set + MMLU-lite) — trust but verify on real hardware.
+- MLX/abliterated build demoted to fallback if Heretic fumbles tool-calling formatting on hardware.
