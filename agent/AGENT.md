@@ -40,3 +40,6 @@ DECISION: keep the MLX oQ8e pin; close its missing capability data with an on-bo
 - Why: best-documented pair — refusals 2/208 (0/47 thinking-on) AND MMLU within -0.07pt of stock (p=0.693). GGUF quant Q8_0/Q6_K (~28-37GB) fits 128GB easily; no MLX MTP boost, but 3B-active MoE is fast on llama.cpp regardless.
 - First-boot bench STILL runs (our own refusal set + MMLU-lite) — trust but verify on real hardware.
 - MLX/abliterated build demoted to fallback if Heretic fumbles tool-calling formatting on hardware.
+
+## MLX refinement (owner ask 12-19: "Can we do mlx for heretic?")
+YES — pin: Heretic-v3 BF16 source self-converted to MLX 8-bit (mlx_lm.convert, ~35GB, near-lossless so the verified -0.07pt MMLU carries over). Serve: mlx_lm.server localhost:8080 (OpenAI-compatible; loop.py unchanged). Speed variant (NOT default): community dsif2012/Qwen4-35B-A3B-Heretic-oQ4e-mtp has the MTP head but is 4-bit — only promoted if the first-boot bench shows 8-bit is overkill. Bench still gates everything.
